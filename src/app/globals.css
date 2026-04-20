@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #050510;
+  --color-foreground: #f4f4f5;
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #9d00ff;
+  --color-neon-red: #ff003c;
+  --color-neon-blue-glow: rgba(0, 243, 255, 0.5);
+  --color-neon-purple-glow: rgba(157, 0, 255, 0.5);
+  --color-neon-red-glow: rgba(255, 0, 60, 0.5);
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #050510;
+  --foreground: #f4f4f5;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom glowing text utilities */
+.text-glow-blue {
+  text-shadow: 0 0 10px var(--color-neon-blue), 0 0 20px var(--color-neon-blue-glow);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 10px var(--color-neon-purple), 0 0 20px var(--color-neon-purple-glow);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 10px var(--color-neon-red), 0 0 20px var(--color-neon-red-glow);
+}
+
+.border-glow-blue {
+  box-shadow: 0 0 15px var(--color-neon-blue-glow), inset 0 0 10px var(--color-neon-blue-glow);
+  border-color: var(--color-neon-blue);
+}
+
+.border-glow-purple {
+  box-shadow: 0 0 15px var(--color-neon-purple-glow), inset 0 0 10px var(--color-neon-purple-glow);
+  border-color: var(--color-neon-purple);
+}
+
+.border-glow-red {
+  box-shadow: 0 0 15px var(--color-neon-red-glow), inset 0 0 10px var(--color-neon-red-glow);
+  border-color: var(--color-neon-red);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent layout shift from scrollbar */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-blue);
+}
+
+/* Tap highlight removal on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 768px) {
+  button, a {
+    min-height: 44px;
+  }
+}
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Box glow utilities */
+.box-glow-red {
+  box-shadow: 0 0 30px rgba(255, 0, 60, 0.15), inset 0 0 20px rgba(255, 0, 60, 0.05);
+}
+
+.box-glow-blue {
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.15), inset 0 0 20px rgba(0, 243, 255, 0.05);
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-neon-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

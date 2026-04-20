@@ -1,0 +1,78 @@
+🎯 CẦN LÀM NGAY
+
+1. Di chuyển file 3D model
+  • File pc.glb (74MB) đang nằm ở 3D/pc.glb
+  • Cần move vào public/models/pc.glb để component PC3DModel load được
+2. Cập nhật Metadata & SEO
+  • Title/description còn mặc định "Create Next App"
+  • Cần đổi thành thông tin TIG TitanGirt
+  • Thêm Open Graph tags, favicon phù hợp
+
+🚀 NÂNG CẤP CHỨC NĂNG
+
+3. Trang sản phẩm chi tiết
+  • Hiện chỉ có landing page
+  • Cần: /products/[id] - trang chi tiết sản phẩm
+  • Cần: /products - danh sách đầy đủ với filter
+4. PC Builder thực tế
+  • Hiện chỉ là teaser/mockup
+  • Cần: /build-pc - tool build PC tương tác thật
+  • Logic check tương thích linh kiện
+  • Tính tổng giá real-time
+5. Shopping Cart & Checkout
+  • Icon giỏ hàng có số "2" nhưng không hoạt động
+  • Cần: state management (Zustand/Redux)
+  • Cần: /cart và /checkout pages
+6. User Authentication
+  • Icon User chưa có chức năng
+  • Cần: Login/Register với NextAuth hoặc Clerk
+  • User profile, order history
+
+💎 NÂNG CẤP UI/UX
+
+7. Responsive cải thiện
+  • Mobile menu cơ bản
+  • Cần optimize 3D canvas cho mobile (performance)
+  • Touch gestures cho 3D model
+8. Loading States & Animations
+  • Thêm skeleton loading cho products
+  • Page transitions mượt hơn
+  • Lazy load images
+9. Trang bổ sung
+  • /about - Giới thiệu
+  • /warranty - Chính sách bảo hành
+  • /contact - Form liên hệ thực tế
+  • /blog - Tin tức/review
+
+🔧 KỸ THUẬT & PERFORMANCE
+
+10. Backend/Database
+  • Hiện data hardcode trong components
+  • Cần: API routes hoặc CMS (Sanity/Strapi)
+  • Database cho products, orders, users
+11. Image Optimization
+  • Đang dùng Unsplash URLs trực tiếp
+  • Nên dùng Next.js Image component
+  • Upload ảnh sản phẩm thật
+12. Analytics & Tracking
+  • Google Analytics
+  • Facebook Pixel
+  • Conversion tracking
+13. Performance Optimization
+  • 3D model 74MB khá nặng, cần optimize
+  • Code splitting tốt hơn
+  • CDN cho assets
+
+🎨 POLISH
+
+14. Content thực tế
+  • Thay placeholder text
+  • Ảnh sản phẩm thật thay vì stock photos
+  • Giá và specs chính xác
+15. Accessibility
+  • Alt texts cho images
+  • Keyboard navigation
+  • ARIA labels
+16. Multi-language (optional)
+  • Hiện full tiếng Việt
+  • Có thể thêm English
