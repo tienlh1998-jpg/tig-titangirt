@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Float, Box, Cylinder, useGLTF, Html, Center, Bounds } from "@react-three/drei";
 import * as THREE from "three";
+
+// Tell useGLTF to use Draco decoder (required for Draco-compressed .glb)
+// Decoder WASM files served from Google's CDN — no extra setup needed
+useGLTF.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
 
 // The abstract fallback model in case the real 3D model isn't uploaded yet or fails
 function AbstractPCFallback() {
